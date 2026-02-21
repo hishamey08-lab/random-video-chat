@@ -15,8 +15,8 @@ app.get("/", (req, res) => {
 <head>
     <title>Random Video Chat</title>
     <style>
-        body { background: black; text-align: center; color: white; }
-        video { width: 45%; border-radius: 10px; margin: 10px; }
+        body { background: black; text-align: center; color: white; font-family: Arial; }
+        video { width: 45%; border-radius: 10px; margin: 10px; background: #222; }
         button { padding: 10px 20px; font-size: 18px; margin-top: 20px; }
     </style>
 </head>
@@ -78,7 +78,12 @@ socket.on("partner-disconnected", () => {
 });
 
 function startPeer(isCaller) {
-    peer = new RTCPeerConnection();
+
+    peer = new RTCPeerConnection({
+        iceServers: [
+            { urls: "stun:stun.l.google.com:19302" }
+        ]
+    });
 
     localStream.getTracks().forEach(track => {
         peer.addTrack(track, localStream);
